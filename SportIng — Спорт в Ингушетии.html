@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportIng — Спортивный портал Республики Ингушетия</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Ingushetia Emerald, White, Gold, Red)
+       ========================================================================== */
+    :root {
+      --primary: #00923F;
+      --primary-hover: #007532;
+      --primary-soft: rgba(0, 146, 63, 0.11);
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.18);
+      --crimson: #C8102E;
+      --crimson-soft: rgba(200, 16, 46, 0.11);
+
+      --bg: #F5F8F6;
+      --bg-alt: #FFFFFF;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --transition: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.18);
+      --crimson: #F43F5E;
+      --crimson-soft: rgba(244, 63, 94, 0.16);
+
+      --bg: #0B1114;
+      --bg-alt: #10191E;
+      --surface: #152026;
+      --border: #253540;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-light: #94A3B8;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-top: 8px;
+      max-width: 640px;
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 146, 63, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       HEADER & VISITOR COUNTER BADGE
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .views-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid rgba(0, 146, 63, 0.2);
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 20px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 72px;
+      background:
+        radial-gradient(circle at 86% 18%, var(--primary-soft), transparent 44%),
+        radial-gradient(circle at 12% 84%, var(--crimson-soft), transparent 38%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .accent {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.gold { background: var(--gold-soft); color: var(--gold); }
+    .stat-icon.green { background: var(--primary-soft); color: var(--primary); }
+    .stat-icon.red { background: var(--crimson-soft); color: var(--crimson); }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       CONTROLS (SEARCH & FILTERS)
+       ========================================================================== */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       ATHLETES GRID & CARDS
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .athlete-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .athlete-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .athlete-media {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .olympic-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #FACC15;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sport-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .athlete-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .athlete-name {
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .athlete-meta {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .athlete-summary {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       FORMS & TWO-COLUMN PANELS (REGISTRATION & FEEDBACK)
+       ========================================================================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .log-item {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       VENUES, TOURNAMENTS, NEWS
+       ========================================================================== */
+    .venue-card, .tournament-card, .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .venue-card:hover, .tournament-card:hover, .news-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      width: fit-content;
+    }
+
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      width: fit-content;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-footer-actions .btn {
+      flex: 1;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       QUIZ
+       ========================================================================== */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      max-width: 760px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-option {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-option.correct {
+      background: rgba(0, 146, 63, 0.2);
+      border-color: var(--primary);
+    }
+
+    .quiz-option.wrong {
+      background: rgba(200, 16, 46, 0.18);
+      border-color: var(--crimson);
+    }
+
+    /* ==========================================================================
+       MODALS & TOASTS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 20, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.22s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-portrait {
+      height: 210px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .titles-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .titles-list li {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border-left: 3px solid var(--gold);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: 360px;
+      animation: toastIn 0.25s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid, .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .section {
+        padding: 48px 0;
+      }
+      .hero-stats, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .views-badge span.views-text {
+        display: none;
+      }
+      .card-panel, .quiz-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SportIng — на главную">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#00923F"/>
+          <circle cx="20" cy="20" r="6" fill="#FFFFFF"/>
+          <path d="M20 7C24 7 26.5 9.5 25.5 13C23.5 11.2 21.8 11 20 11" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M31.2 26.5C29.2 30 25.8 30.8 23.2 28.2C25.8 27.4 26.9 26 27.8 24.4" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M8.8 26.5C6.8 23 7.8 19.6 11.3 18.8C10.7 21.4 11.4 23.1 12.3 24.6" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="3" fill="#D4AF37"/>
+        </svg>
+        Sport<span>Ing</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#athletes">Спортсмены</a>
+        <a href="#registration">Регистрация</a>
+        <a href="#venues">Объекты</a>
+        <a href="#tournaments">Турниры</a>
+        <a href="#quiz">Викторина</a>
+        <a href="#feedback">Связь</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Live Visitor Counter Badge -->
+        <div class="views-badge" title="Количество просмотров сайта">
+          👁️ <span class="views-text">Просмотров:</span> <strong class="js-views-count">...</strong>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
+      <a href="#athletes">Спортсмены</a>
+      <a href="#registration">Регистрация</a>
+      <a href="#venues">Объекты и клубы</a>
+      <a href="#tournaments">Турниры и новости</a>
+      <a href="#quiz">Викторина</a>
+      <a href="#feedback">Обратная связь</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          Республика Ингушетия • Спортивный портал
+        </div>
+        <h1>Sport<span class="accent">Ing</span> — Спортивная гордость Ингушетии</h1>
+        <p>
+          Узнавайте о легендарных олимпийских чемпионах, записывайтесь в спортивные секции и на турниры,
+          следите за событиями в Назрани, Магасе, Сунже, Карабулаке и Малгобеке.
+        </p>
+        <div class="hero-cta">
+          <a href="#registration" class="btn btn-primary">Зарегистрироваться</a>
+          <a href="#athletes" class="btn btn-secondary">Спортсмены</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-icon gold">🏅</div>
+          <div>
+            <div class="stat-value" id="statOlympicCount">4</div>
+            <div class="stat-label">Олимпийских чемпиона</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">👁️</div>
+          <div>
+            <div class="stat-value js-views-count">...</div>
+            <div class="stat-label">Просмотров сайта</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">🏟️</div>
+          <div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">Объектов и клубов</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">🥋</div>
+          <div>
+            <div class="stat-value">5+</div>
+            <div class="stat-label">Видов спорта</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ATHLETES DIRECTORY (NO PHOTO UPLOAD BUTTONS)
+       ======================================================================== -->
+  <section class="section" id="athletes">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Зал славы</span>
+          <h2 class="section-title">Спортсмены Ингушетии</h2>
+          <p class="section-subtitle">
+            Нажмите на карточку любого спортсмена, чтобы открыть подробную биографию и список главных достижений.
+          </p>
+        </div>
+        <button class="btn btn-primary" id="openProposeModal">+ Предложить спортсмена</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="athleteSearch"
+            class="search-input"
+            placeholder="Поиск по имени, виду спорта или титулу..."
+            aria-label="Поиск спортсменов"
+          />
+        </div>
+        <div class="filter-pills" id="sportFilters" role="group" aria-label="Фильтр по видам спорта">
+          <button class="pill active" data-sport="Все">Все</button>
+          <button class="pill" data-sport="Греко-римская борьба">Греко-римская борьба</button>
+          <button class="pill" data-sport="Дзюдо">Дзюдо</button>
+          <button class="pill" data-sport="Бокс">Бокс</button>
+          <button class="pill" data-sport="ММА">ММА</button>
+          <button class="pill" data-sport="Футбол">Футбол</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="athletesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       REGISTRATION SECTION (SECTIONS & TOURNAMENTS)
+       ======================================================================== -->
+  <section class="section section-alt" id="registration">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Онлайн-запись</span>
+          <h2 class="section-title">Регистрация в секцию или на турнир</h2>
+          <p class="section-subtitle">
+            Оставьте заявку — данные автоматически отправятся владельцу портала (на почту или в Telegram после настройки).
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <form class="card-panel" id="registrationForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regName">ФИО *</label>
+              <input type="text" id="regName" class="form-control" placeholder="Например, Евлоев Адам" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regAge">Возраст *</label>
+              <input type="number" id="regAge" class="form-control" min="5" max="80" placeholder="16" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Телефон или Telegram *</label>
+              <input type="text" id="regPhone" class="form-control" placeholder="+7 (928)... или @username" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="example@mail.ru" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regTarget">Направление / Секция / Турнир *</label>
+            <select id="regTarget" class="form-control" required>
+              <option value="Греко-римская борьба (СК «Ади-Ахмад», Назрань)">Греко-римская борьба (СК «Ади-Ахмад», Назрань)</option>
+              <option value="Дзюдо (Республиканская школа дзюдо, Назрань)">Дзюдо (Республиканская школа дзюдо, Назрань)</option>
+              <option value="Бокс (ФОК «Сунжа», Сунжа)">Бокс (ФОК «Сунжа», Сунжа)</option>
+              <option value="Футбол (ФК «Ангушт» / Академия, Назрань)">Футбол (ФК «Ангушт» / Академия, Назрань)</option>
+              <option value="ММА и единоборства (Дворец спорта «Магас»)">ММА и единоборства (Дворец спорта «Магас»)</option>
+              <option value="Секция в г. Карабулак (ФОК «Карабулак»)">Секция в г. Карабулак (ФОК «Карабулак»)</option>
+              <option value="Секция в г. Малгобек (ФОК «Малгобек»)">Секция в г. Малгобек (ФОК «Малгобек»)</option>
+              <option value="Турнир памяти Берда Евлоева (Борьба)">Турнир памяти Берда Евлоева (Борьба)</option>
+              <option value="Первенство СКФО по дзюдо">Первенство СКФО по дзюдо</option>
+              <option value="Республиканский открытый турнир по боксу">Республиканский открытый турнир по боксу</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regComment">Комментарий (опыт, весовая категория, вопросы)</label>
+            <textarea id="regComment" class="form-control" placeholder="Укажите уровень подготовки или удобное время..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="regSubmitBtn" style="width: 100%;">
+            Отправить заявку на регистрацию
+          </button>
+        </form>
+
+        <div class="card-panel">
+          <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 12px;">Последние заявки (локальный журнал)</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+            Здесь отображаются заявки, отправленные с этого устройства. При подключении Formspree или Telegram они также мгновенно приходят владельцу.
+          </p>
+          <div id="registrationsLog"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SPORTS VENUES & CLUBS
+       ======================================================================== -->
+  <section class="section" id="venues">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Инфраструктура</span>
+          <h2 class="section-title">Спортивные объекты и клубы</h2>
+          <p class="section-subtitle">
+            Выберите город и нажмите «Записаться», чтобы сразу перейти к форме регистрации с выбранным клубом.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="cityFilters" style="margin-bottom: 24px;">
+        <button class="pill active" data-city="Все">Все города</button>
+        <button class="pill" data-city="Назрань">Назрань</button>
+        <button class="pill" data-city="Магас">Магас</button>
+        <button class="pill" data-city="Сунжа">Сунжа</button>
+        <button class="pill" data-city="Карабулак">Карабулак</button>
+        <button class="pill" data-city="Малгобек">Малгобек</button>
+      </div>
+
+      <div class="cards-grid" id="venuesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TOURNAMENTS CALENDAR
+       ======================================================================== -->
+  <section class="section section-alt" id="tournaments">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Календарь</span>
+          <h2 class="section-title">Ближайшие турниры</h2>
+          <p class="section-subtitle">
+            Добавляйте соревнования в избранное или подавайте заявку на участие в один клик.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="tournamentsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       NEWS & INTERACTIVE QUIZ
+       ======================================================================== -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">События</span>
+          <h2 class="section-title">Новости спорта Ингушетии</h2>
+        </div>
+      </div>
+      <div class="cards-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="quiz">
+    <div class="container">
+      <div class="section-header" style="justify-content: center; text-align: center;">
+        <div>
+          <span class="section-tag">Интерактив</span>
+          <h2 class="section-title">Мини-викторина: спорт Ингушетии</h2>
+          <p class="section-subtitle" style="margin-inline: auto;">
+            Ответьте на 5 вопросов и проверьте, насколько хорошо вы знаете чемпионов республики.
+          </p>
+        </div>
+      </div>
+      <div class="quiz-box" id="quizContainer"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FEEDBACK SECTION
+       ======================================================================== -->
+  <section class="section" id="feedback">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Обратная связь</span>
+          <h2 class="section-title">Написать владельцу сайта</h2>
+          <p class="section-subtitle">
+            Есть вопрос, новость о турнире или предложение по сотрудничеству? Отправьте сообщение напрямую.
+          </p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <form class="card-panel" id="feedbackForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="fbName">Ваше имя *</label>
+            <input type="text" id="fbName" class="form-control" placeholder="Ислам" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fbContact">Email или Telegram *</label>
+            <input type="text" id="fbContact" class="form-control" placeholder="@username или email@mail.ru" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fbTopic">Тема</label>
+            <select id="fbTopic" class="form-control">
+              <option value="Вопрос по сайту">Вопрос по сайту</option>
+              <option value="Сообщить новость / турнир">Сообщить новость / турнир</option>
+              <option value="Сотрудничество">Сотрудничество</option>
+              <option value="Нашли ошибку">Нашли ошибку</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fbMessage">Сообщение *</label>
+            <textarea id="fbMessage" class="form-control" placeholder="Напишите ваше сообщение..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="fbSubmitBtn" style="width: 100%;">
+            Отправить сообщение
+          </button>
+        </form>
+
+        <div class="card-panel">
+          <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 12px;">Отправленные сообщения</h3>
+          <div id="feedbackLog"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER WITH VISITOR COUNTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#00923F"/>
+            <circle cx="20" cy="20" r="6" fill="#FFFFFF"/>
+            <circle cx="20" cy="20" r="3" fill="#D4AF37"/>
+          </svg>
+          Sport<span>Ing</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#athletes">Спортсмены</a>
+          <a href="#registration">Регистрация</a>
+          <a href="#venues">Объекты</a>
+          <a href="#tournaments">Турниры</a>
+          <a href="#quiz">Викторина</a>
+          <a href="#feedback">Связь</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SportIng — Спортивный портал Республики Ингушетия.</span>
+        <span class="views-badge">👁️ Просмотров сайта: <strong class="js-views-count">...</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL: ATHLETE DETAILS (NO PHOTO UPLOAD)
+       ======================================================================== -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailModalTitle">Профиль спортсмена</h3>
+        <button class="icon-btn" id="closeDetailModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: PROPOSE NEW ATHLETE (NO PHOTO UPLOAD)
+       ======================================================================== -->
+  <div class="modal-overlay" id="proposeModal" role="dialog" aria-modal="true" aria-labelledby="proposeModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="proposeModalTitle">Предложить спортсмена</h3>
+        <button class="icon-btn" id="closeProposeModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="proposeAthleteForm">
+          <div class="form-group">
+            <label class="form-label" for="propName">Имя и фамилия *</label>
+            <input type="text" id="propName" class="form-control" placeholder="Например, Ибрагим Лабазанов" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="propSport">Вид спорта *</label>
+            <select id="propSport" class="form-control" required>
+              <option value="Греко-римская борьба">Греко-римская борьба</option>
+              <option value="Дзюдо">Дзюдо</option>
+              <option value="Бокс">Бокс</option>
+              <option value="ММА">ММА</option>
+              <option value="Футбол">Футбол</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="propOrigin">Город / Село / Клуб</label>
+            <input type="text" id="propOrigin" class="form-control" placeholder="Назрань / СК «Ади-Ахмад»" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="propTitles">Главные титулы (через запятую) *</label>
+            <input type="text" id="propTitles" class="form-control" placeholder="Чемпион России, Призер Европы" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="propBio">Краткая биография *</label>
+            <textarea id="propBio" class="form-control" placeholder="Расскажите о достижениях спортсмена..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="propSubmitBtn" style="width: 100%;">
+            Отправить и добавить на сайт
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: OWNER CONFIG, VISITOR COUNTER & APP LOGIC
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       НАСТРОЙКА ПОЛУЧЕНИЯ ДАННЫХ ВЛАДЕЛЬЦЕМ (заполни после публикации на GitHub)
+       ========================================================================
+       1) Через Email (Formspree — самый простой способ):
+          Зайди на https://formspree.io -> создай форму -> скопируй ссылку
+          и вставь в formspreeUrl (например: "https://formspree.io/f/abcd1234").
+       2) Альтернатива Email (Web3Forms):
+          Получи бесплатный Access Key на https://web3forms.com и вставь в web3formsKey.
+       3) Через Telegram-бота (мгновенные уведомления в личку):
+          Создай бота у @BotFather, получи токен, узнай свой Chat ID у @userinfobot
+          и вставь ниже.
+       ======================================================================== */
+    const OWNER_CONFIG = {
+      formspreeUrl: "",      // Например: "https://formspree.io/f/ВАШ_КОД"
+      web3formsKey: "",      // Например: "ваш-ключ-web3forms"
+      telegramBotToken: "",  // Например: "123456789:ABCdefGHIjklMNO..."
+      telegramChatId: ""     // Например: "987654321"
+    };
+
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         STORAGE KEYS & HELPERS
+         ---------------------------------------------------------------------- */
+      const KEYS = {
+        THEME: 'sporting_v2_theme',
+        ATHLETES: 'sporting_v2_athletes',
+        BOOKMARKS: 'sporting_v2_bookmarks',
+        REGS: 'sporting_v2_registrations',
+        FEEDBACK: 'sporting_v2_feedback',
+        LOCAL_VIEWS: 'sporting_v2_local_views'
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          console.warn('LocalStorage error:', e);
+        }
+      }
+
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(10px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 4000);
+      }
+
+      /* ----------------------------------------------------------------------
+         1. VISITOR COUNTER (CounterAPI + Seamless LocalStorage Fallback)
+         ---------------------------------------------------------------------- */
+      async function initVisitorCounter() {
+        const els = document.querySelectorAll('.js-views-count');
+        const setCount = (num) => {
+          const formatted = Number(num).toLocaleString('ru-RU');
+          els.forEach(el => { el.textContent = formatted; });
+        };
+
+        const alreadyCounted = sessionStorage.getItem('sporting_session_counted') === '1';
+        const endpoint = alreadyCounted
+          ? 'https://api.counterapi.dev/v1/sporting-ingushetia-portal/views/get'
+          : 'https://api.counterapi.dev/v1/sporting-ingushetia-portal/views/up';
+
+        try {
+          const res = await fetch(endpoint, { cache: 'no-store' });
+          if (!res.ok) throw new Error('API error');
+          const data = await res.json();
+          const count = typeof data.count === 'number' ? data.count : 1;
+          sessionStorage.setItem('sporting_session_counted', '1');
+          localStorage.setItem(KEYS.LOCAL_VIEWS, String(count));
+          setCount(count);
+        } catch (err) {
+          // Offline / API unreachable fallback
+          let localCount = parseInt(localStorage.getItem(KEYS.LOCAL_VIEWS) || '1', 10);
+          if (!alreadyCounted) {
+            localCount += 1;
+            sessionStorage.setItem('sporting_session_counted', '1');
+            localStorage.setItem(KEYS.LOCAL_VIEWS, String(localCount));
+          }
+          setCount(localCount);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         2. OWNER DATA DELIVERY (Formspree / Web3Forms / Telegram)
+         ---------------------------------------------------------------------- */
+      async function sendDataToOwner(formType, dataObject) {
+        const hasFormspree = Boolean(OWNER_CONFIG.formspreeUrl && OWNER_CONFIG.formspreeUrl.trim());
+        const hasWeb3 = Boolean(OWNER_CONFIG.web3formsKey && OWNER_CONFIG.web3formsKey.trim());
+        const hasTelegram = Boolean(
+          OWNER_CONFIG.telegramBotToken && OWNER_CONFIG.telegramBotToken.trim() &&
+          OWNER_CONFIG.telegramChatId && OWNER_CONFIG.telegramChatId.trim()
+        );
+
+        if (!hasFormspree && !hasWeb3 && !hasTelegram) {
+          return { delivered: false, demoMode: true };
+        }
+
+        const tasks = [];
+
+        // Formspree (Email)
+        if (hasFormspree) {
+          tasks.push(
+            fetch(OWNER_CONFIG.formspreeUrl.trim(), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ _subject: `SportIng: ${formType}`, type: formType, ...dataObject })
+            })
+          );
+        }
+
+        // Web3Forms (Email)
+        if (hasWeb3) {
+          tasks.push(
+            fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                access_key: OWNER_CONFIG.web3formsKey.trim(),
+                subject: `SportIng: ${formType}`,
+                ...dataObject
+              })
+            })
+          );
+        }
+
+        // Telegram Bot API
+        if (hasTelegram) {
+          const lines = [`🏆 *SportIng — ${formType}*`, ''];
+          Object.entries(dataObject).forEach(([k, v]) => {
+            if (v) lines.push(`• *${k}:* ${v}`);
+          });
+          const tgUrl = `https://api.telegram.org/bot${OWNER_CONFIG.telegramBotToken.trim()}/sendMessage`;
+          tasks.push(
+            fetch(tgUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: OWNER_CONFIG.telegramChatId.trim(),
+                text: lines.join('\n'),
+                parse_mode: 'Markdown'
+              })
+            })
+          );
+        }
+
+        try {
+          const results = await Promise.allSettled(tasks);
+          const anySuccess = results.some(r => r.status === 'fulfilled' && r.value && r.value.ok);
+          return { delivered: anySuccess, demoMode: false };
+        } catch (e) {
+          return { delivered: false, demoMode: false };
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         DATA: ATHLETES, VENUES, TOURNAMENTS, NEWS, QUIZ
+         ---------------------------------------------------------------------- */
+      const DEFAULT_ATHLETES = [
+        {
+          id: 'musa-evloev',
+          name: 'Муса Евлоев',
+          sport: 'Греко-римская борьба',
+          category: 'До 97 кг',
+          origin: 'с. Нестеровское',
+          olympic: true,
+          titles: [
+            'Олимпийский чемпион Токио-2020',
+            '2-кратный чемпион мира (2018, 2019)',
+            '2-кратный чемпион Европы (2019, 2021)'
+          ],
+          bio: 'Выдающийся российский борец греко-римского стиля, заслуженный мастер спорта России. Уроженец села Нестеровское Республики Ингушетия. Завоевал золото Олимпийских игр в Токио.'
+        },
+        {
+          id: 'khasan-khalmurzaev',
+          name: 'Хасан Халмурзаев',
+          sport: 'Дзюдо',
+          category: 'До 81 кг',
+          origin: 'г. Назрань',
+          olympic: true,
+          titles: [
+            'Олимпийский чемпион Рио-2016',
+            'Чемпион Европы (2016)',
+            'Бронзовый призер чемпионата мира (2017)'
+          ],
+          bio: 'Заслуженный мастер спорта России по дзюдо. На Олимпийских играх 2016 года в Рио-де-Жанейро провел безупречный турнир и принес Ингушетии олимпийское золото.'
+        },
+        {
+          id: 'rakhim-chakhkiev',
+          name: 'Рахим Чахкиев',
+          sport: 'Бокс',
+          category: 'Тяжелый вес',
+          origin: 'Республика Ингушетия',
+          olympic: true,
+          titles: [
+            'Олимпийский чемпион Пекин-2008',
+            'Серебряный призер чемпионата мира (2007)',
+            'Чемпион мира IBO и чемпион Европы EBU'
+          ],
+          bio: 'Легендарный российский боксер, триумфатор Олимпиады-2008 в Пекине. После любительского ринга добился ярких побед в профессиональном боксе.'
+        },
+        {
+          id: 'nazir-mankiev',
+          name: 'Назир Манкиев',
+          sport: 'Греко-римская борьба',
+          category: 'До 55 кг',
+          origin: 'с. Сурхахи',
+          olympic: true,
+          titles: [
+            'Олимпийский чемпион Пекин-2008',
+            'Бронзовый призер чемпионата мира (2010)',
+            'Серебряный призер чемпионата Европы (2010)'
+          ],
+          bio: 'Первый олимпийский чемпион из Ингушетии на Играх 2008 года в Пекине. Уроженец села Сурхахи, вдохновивший целое поколение юных борцов.'
+        },
+        {
+          id: 'movsar-evloev',
+          name: 'Мовсар Евлоев',
+          sport: 'ММА',
+          category: 'UFC, полулегкий вес',
+          origin: 'г. Сунжа',
+          olympic: false,
+          titles: [
+            'Непобежденный топовый боец UFC',
+            'Бывший чемпион M-1 Global',
+            'Мастер спорта по греко-римской борьбе'
+          ],
+          bio: 'Один из самых техничных бойцов смешанных единоборств мира. Выступает в полулегком дивизионе UFC, демонстрируя высочайший уровень борьбы и контроля.'
+        },
+        {
+          id: 'magomed-ozdoev',
+          name: 'Магомед Оздоев',
+          sport: 'Футбол',
+          category: 'Полузащитник',
+          origin: 'Республика Ингушетия',
+          olympic: false,
+          titles: [
+            '4-кратный чемпион России («Зенит»)',
+            'Чемпион Греции (ПАОК)',
+            'Экс-игрок сборной России'
+          ],
+          bio: 'Один из самых титулованных футболистов родом из Ингушетии. Выступал за ведущие клубы России, Турции и Греции, защищал цвета национальной сборной.'
+        },
+        {
+          id: 'bekkhan-ozdoev',
+          name: 'Бекхан Оздоев',
+          sport: 'Греко-римская борьба',
+          category: 'До 87 кг',
+          origin: 'Республика Ингушетия',
+          olympic: false,
+          titles: [
+            'Чемпион Европы (2018)',
+            'Серебряный призер чемпионата мира (2018)',
+            'Чемпион России'
+          ],
+          bio: 'Сильнейший борец греко-римского стиля, победитель чемпионата Европы в Каспийске и серебряный призер мирового первенства.'
+        },
+        {
+          id: 'zelimkhan-bakaev',
+          name: 'Зелимхан Бакаев',
+          sport: 'Футбол',
+          category: 'Полузащитник',
+          origin: 'г. Назрань',
+          olympic: false,
+          titles: [
+            'Чемпион России («Зенит»)',
+            'Обладатель Кубка России («Спартак»)',
+            'Экс-игрок сборной России'
+          ],
+          bio: 'Яркий атакующий полузащитник, уроженец Назрани. Воспитанник академии «Спартака», обладатель Кубка и золотых медалей чемпионата России.'
+        }
+      ];
+
+      const VENUES = [
+        {
+          name: 'Дворец спорта «Магас» им. Берда Евлоева',
+          city: 'Назрань',
+          disciplines: 'Борьба, Дзюдо, Бокс, ММА',
+          address: 'г. Назрань, ул. Бакинская, 64',
+          regValue: 'ММА и единоборства (Дворец спорта «Магас»)'
+        },
+        {
+          name: 'Спортивный клуб «Ади-Ахмад»',
+          city: 'Назрань',
+          disciplines: 'Греко-римская и вольная борьба',
+          address: 'г. Назрань, мкр. Центр-Камаз',
+          regValue: 'Греко-римская борьба (СК «Ади-Ахмад», Назрань)'
+        },
+        {
+          name: 'Республиканская школа дзюдо',
+          city: 'Назрань',
+          disciplines: 'Дзюдо, Самбо',
+          address: 'г. Назрань, ул. Чеченская',
+          regValue: 'Дзюдо (Республиканская школа дзюдо, Назрань)'
+        },
+        {
+          name: 'Стадион им. Рашида Аушева / ФК «Ангушт»',
+          city: 'Назрань',
+          disciplines: 'Футбол, Легкая атлетика',
+          address: 'г. Назрань, пр-т И. Базоркина',
+          regValue: 'Футбол (ФК «Ангушт» / Академия, Назрань)'
+        },
+        {
+          name: 'Столичный спортивный центр «Магас»',
+          city: 'Магас',
+          disciplines: 'Бокс, Гимнастика, Единоборства',
+          address: 'г. Магас, пр-т И. Зязикова',
+          regValue: 'ММА и единоборства (Дворец спорта «Магас»)'
+        },
+        {
+          name: 'ФОК «Сунжа»',
+          city: 'Сунжа',
+          disciplines: 'Бокс, Борьба, Игровые виды',
+          address: 'г. Сунжа, ул. Осканова',
+          regValue: 'Бокс (ФОК «Сунжа», Сунжа)'
+        },
+        {
+          name: 'ФОК «Карабулак»',
+          city: 'Карабулак',
+          disciplines: 'Борьба, Дзюдо, Мини-футбол',
+          address: 'г. Карабулак, ул. Промысловая',
+          regValue: 'Секция в г. Карабулак (ФОК «Карабулак»)'
+        },
+        {
+          name: 'ФОК «Малгобек»',
+          city: 'Малгобек',
+          disciplines: 'Бокс, Вольная борьба, Футбол',
+          address: 'г. Малгобек, ул. Базоркина',
+          regValue: 'Секция в г. Малгобек (ФОК «Малгобек»)'
+        }
+      ];
+
+      const TOURNAMENTS = [
+        {
+          id: 't1',
+          date: '15–17 мая',
+          title: 'Всероссийский турнир по греко-римской борьбе памяти Берда Евлоева',
+          place: 'Дворец спорта «Магас», Назрань',
+          sport: 'Греко-римская борьба',
+          regValue: 'Турнир памяти Берда Евлоева (Борьба)'
+        },
+        {
+          id: 't2',
+          date: '12–14 июня',
+          title: 'Первенство СКФО по дзюдо среди юниоров',
+          place: 'Республиканская школа дзюдо, Назрань',
+          sport: 'Дзюдо',
+          regValue: 'Первенство СКФО по дзюдо'
+        },
+        {
+          id: 't3',
+          date: '20–22 сентября',
+          title: 'Республиканский открытый турнир по боксу',
+          place: 'ФОК «Сунжа», Сунжа',
+          sport: 'Бокс',
+          regValue: 'Республиканский открытый турнир по боксу'
+        }
+      ];
+
+      const NEWS = [
+        {
+          tag: 'Единоборства',
+          date: 'Актуально',
+          title: 'Юные борцы Ингушетии завоевали серию медалей на первенстве СКФО',
+          text: 'Воспитанники республиканских школ греко-римской борьбы вновь подтвердили лидерство на окружном уровне.'
+        },
+        {
+          tag: 'Инфраструктура',
+          date: 'Обзор',
+          title: 'Новые спортивные залы открываются в районах республики',
+          text: 'Современные площадки для дзюдо, бокса и мини-футбола становятся доступнее для молодежи в каждом городе.'
+        },
+        {
+          tag: 'Футбол',
+          date: 'Сезон',
+          title: 'ФК «Ангушт» готовится к новым домашним матчам в Назрани',
+          text: 'Болельщики вновь заполняют трибуны стадиона им. Рашида Аушева, поддерживая главную футбольную команду региона.'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: 'Кто из ингушских борцов стал олимпийским чемпионом Токио-2020?',
+          options: ['Назир Манкиев', 'Муса Евлоев', 'Бекхан Оздоев', 'Хасан Халмурзаев'],
+          correct: 1,
+          explain: 'Муса Евлоев завоевал золото на Олимпиаде Токио-2020 в категории до 97 кг.'
+        },
+        {
+          q: 'В каком виде спорта Хасан Халмурзаев выиграл золото Олимпиады Рио-2016?',
+          options: ['Бокс', 'Греко-римская борьба', 'Дзюдо', 'ММА'],
+          correct: 2,
+          explain: 'Хасан Халмурзаев стал олимпийским чемпионом по дзюдо в весе до 81 кг.'
+        },
+        {
+          q: 'Как называется главный футбольный клуб Республики Ингушетия?',
+          options: ['«Магас»', '«Ангушт»', '«Ади-Ахмад»', '«Сунжа»'],
+          correct: 1,
+          explain: 'ФК «Ангушт» из Назрани — флагман ингушского футбола.'
+        },
+        {
+          q: 'Кто из ингушских боксеров стал олимпийским чемпионом Пекин-2008?',
+          options: ['Рахим Чахкиев', 'Мовсар Евлоев', 'Магомед Оздоев', 'Зелимхан Бакаев'],
+          correct: 0,
+          explain: 'Рахим Чахкиев принес золото в тяжелом весе на Играх 2008 года.'
+        },
+        {
+          q: 'Чье имя носит главный Дворец спорта «Магас» в Назрани?',
+          options: ['Рашида Аушева', 'Берда Евлоева', 'Назира Манкиева', 'Идриса Зязикова'],
+          correct: 1,
+          explain: 'Дворец спорта «Магас» носит имя легендарного ингушского борца Берда Евлоева.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         APP STATE
+         ---------------------------------------------------------------------- */
+      let athletes = loadJSON(KEYS.ATHLETES, DEFAULT_ATHLETES);
+      let bookmarks = loadJSON(KEYS.BOOKMARKS, []);
+      let registrations = loadJSON(KEYS.REGS, []);
+      let feedbacks = loadJSON(KEYS.FEEDBACK, []);
+
+      let currentSport = 'Все';
+      let currentSearch = '';
+      let currentCity = 'Все';
+
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizLocked = false;
+
+      /* ----------------------------------------------------------------------
+         SVG PORTRAIT GENERATOR (SLEEK INITIALS + SPORT ICON)
+         ---------------------------------------------------------------------- */
+      function getInitials(name) {
+        return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+      }
+
+      function getSportIcon(sport) {
+        const map = {
+          'Греко-римская борьба': '🤼',
+          'Дзюдо': '🥋',
+          'Бокс': '🥊',
+          'ММА': '🏆',
+          'Футбол': '⚽'
+        };
+        return map[sport] || '🏅';
+      }
+
+      function createPortraitSVG(a) {
+        const initials = getInitials(a.name);
+        const icon = getSportIcon(a.sport);
+        const ring = a.olympic ? '#D4AF37' : '#10B981';
+
+        return `
+          <svg width="100%" height="100%" viewBox="0 0 320 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${a.name}">
+            <defs>
+              <linearGradient id="grad-${a.id}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00923F"/>
+                <stop offset="100%" stop-color="#052E1C"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="195" fill="url(#grad-${a.id})"/>
+            <circle cx="275" cy="35" r="60" fill="rgba(255,255,255,0.06)"/>
+            <circle cx="40" cy="170" r="50" fill="rgba(200,16,46,0.14)"/>
+            <circle cx="160" cy="88" r="44" fill="rgba(255,255,255,0.12)" stroke="${ring}" stroke-width="3.5"/>
+            <text x="160" y="99" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800" font-family="sans-serif">${initials}</text>
+            <text x="160" y="158" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="13.5" font-weight="600" font-family="sans-serif">${icon} ${a.sport}</text>
+          </svg>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         RENDER FUNCTIONS
+         ---------------------------------------------------------------------- */
+      function renderAthletes() {
+        const grid = document.getElementById('athletesGrid');
+        const q = currentSearch.trim().toLowerCase();
+
+        const filtered = athletes.filter(a => {
+          const matchSport = currentSport === 'Все' || a.sport === currentSport;
+          const text = `${a.name} ${a.sport} ${a.origin || ''} ${a.titles.join(' ')} ${a.bio}`.toLowerCase();
+          return matchSport && (!q || text.includes(q));
+        });
+
+        document.getElementById('statOlympicCount').textContent = athletes.filter(a => a.olympic).length;
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-muted);">Спортсмены не найдены.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(a => `
+          <article class="athlete-card" data-open-id="${a.id}">
+            <div class="athlete-media">
+              ${createPortraitSVG(a)}
+              ${a.olympic ? `<span class="olympic-badge">🏅 Олимпийский чемпион</span>` : ''}
+              <span class="sport-badge">${a.sport}</span>
+            </div>
+            <div class="athlete-body">
+              <h3 class="athlete-name">${a.name}</h3>
+              <div class="athlete-meta">${a.category ? a.category + ' • ' : ''}${a.origin || 'Республика Ингушетия'}</div>
+              <p class="athlete-summary">${a.titles[0] || a.bio.slice(0, 85)}</p>
+              <button class="btn btn-secondary btn-sm" style="width:100%;">Подробнее о спортсмене</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function openAthleteModal(id) {
+        const a = athletes.find(item => item.id === id);
+        if (!a) return;
+        document.getElementById('detailModalTitle').textContent = a.name;
+        document.getElementById('detailModalBody').innerHTML = `
+          <div class="modal-portrait">${createPortraitSVG(a)}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <span class="tag-chip">${a.sport}</span>
+            ${a.category ? `<span class="tag-chip">${a.category}</span>` : ''}
+            ${a.origin ? `<span class="tag-chip">📍 ${a.origin}</span>` : ''}
+            ${a.olympic ? `<span class="tag-chip" style="background:var(--gold-soft); color:var(--text);">🏅 Олимпийский чемпион</span>` : ''}
+          </div>
+          <p style="color:var(--text-muted); margin-bottom:14px;">${a.bio}</p>
+          <h4 style="font-size:0.95rem; font-weight:800;">Главные достижения:</h4>
+          <ul class="titles-list">
+            ${a.titles.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        `;
+        document.getElementById('detailModal').classList.add('open');
+      }
+
+      function renderVenues() {
+        const grid = document.getElementById('venuesGrid');
+        const list = VENUES.filter(v => currentCity === 'Все' || v.city === currentCity);
+        grid.innerHTML = list.map(v => `
+          <article class="venue-card">
+            <span class="tag-chip">📍 ${v.city}</span>
+            <h3 style="font-size:1.08rem; font-weight:800;">${v.name}</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Направления: ${v.disciplines}</p>
+            <p style="font-size:0.82rem; color:var(--text-light);">${v.address}</p>
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-sm" data-preselect-reg="${v.regValue}">Записаться</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderTournaments() {
+        const grid = document.getElementById('tournamentsGrid');
+        grid.innerHTML = TOURNAMENTS.map(t => {
+          const saved = bookmarks.includes(t.id);
+          return `
+            <article class="tournament-card">
+              <span class="date-chip">📅 ${t.date}</span>
+              <h3 style="font-size:1.06rem; font-weight:800;">${t.title}</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">📍 ${t.place} • ${t.sport}</p>
+              <div class="card-footer-actions">
+                <button class="btn btn-secondary btn-sm bookmark-btn ${saved ? 'saved' : ''}" data-bookmark="${t.id}">
+                  ${saved ? '★ В избранном' : '☆ В избранное'}
+                </button>
+                <button class="btn btn-primary btn-sm" data-preselect-reg="${t.regValue}">Подать заявку</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderNews() {
+        document.getElementById('newsGrid').innerHTML = NEWS.map(n => `
+          <article class="news-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag-chip">${n.tag}</span>
+              <span style="font-size:0.8rem; color:var(--text-light);">${n.date}</span>
+            </div>
+            <h3 style="font-size:1.06rem; font-weight:800;">${n.title}</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">${n.text}</p>
+          </article>
+        `).join('');
+      }
+
+      function renderQuiz() {
+        const box = document.getElementById('quizContainer');
+        if (quizIdx >= QUIZ_QUESTIONS.length) {
+          box.innerHTML = `
+            <div style="text-align:center; padding:10px 0;">
+              <div style="font-size:2.4rem; margin-bottom:8px;">🏆</div>
+              <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:8px;">Викторина завершена!</h3>
+              <p style="color:var(--text-muted); margin-bottom:18px;">Ваш результат: <strong>${quizScore} из ${QUIZ_QUESTIONS.length}</strong></p>
+              <button class="btn btn-primary" id="restartQuizBtn">Пройти ещё раз</button>
+            </div>
+          `;
+          return;
+        }
+        const item = QUIZ_QUESTIONS[quizIdx];
+        const pct = Math.round((quizIdx / QUIZ_QUESTIONS.length) * 100);
+        box.innerHTML = `
+          <div class="quiz-progress">
+            <span>Вопрос ${quizIdx + 1} из ${QUIZ_QUESTIONS.length}</span>
+            <span>Счёт: ${quizScore}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="quiz-question">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, i) => `<button class="quiz-option" data-quiz-opt="${i}">${opt}</button>`).join('')}
+          </div>
+          <div id="quizFeedback" style="font-size:0.9rem; font-weight:600; margin-bottom:14px; min-height:22px;"></div>
+          <button class="btn btn-primary" id="nextQuizBtn" style="display:none;">Следующий вопрос →</button>
+        `;
+      }
+
+      function renderLogs() {
+        const regBox = document.getElementById('registrationsLog');
+        regBox.innerHTML = registrations.length
+          ? registrations.slice(0, 5).map(r => `
+              <div class="log-item">
+                <div class="log-header"><strong>${r.target}</strong><span>${r.date}</span></div>
+                <div style="font-size:0.86rem; font-weight:700;">${r.name} (${r.age} лет) • ${r.phone}</div>
+              </div>
+            `).join('')
+          : `<p style="font-size:0.88rem; color:var(--text-light);">Заявок пока нет.</p>`;
+
+        const fbBox = document.getElementById('feedbackLog');
+        fbBox.innerHTML = feedbacks.length
+          ? feedbacks.slice(0, 5).map(f => `
+              <div class="log-item">
+                <div class="log-header"><strong>${f.topic}</strong><span>${f.date}</span></div>
+                <div style="font-size:0.86rem; font-weight:700;">${f.name} (${f.contact})</div>
+                <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${f.message}</p>
+              </div>
+            `).join('')
+          : `<p style="font-size:0.88rem; color:var(--text-light);">Сообщений пока нет.</p>`;
+      }
+
+      function jumpToRegistration(targetValue) {
+        const select = document.getElementById('regTarget');
+        if (targetValue) {
+          let exists = Array.from(select.options).some(o => o.value === targetValue);
+          if (!exists) {
+            const opt = document.createElement('option');
+            opt.value = targetValue;
+            opt.textContent = targetValue;
+            select.appendChild(opt);
+          }
+          select.value = targetValue;
+        }
+        document.getElementById('registration').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('regName').focus({ preventScroll: true });
+      }
+
+      /* ----------------------------------------------------------------------
+         THEME TOGGLE
+         ---------------------------------------------------------------------- */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+        localStorage.setItem(KEYS.THEME, theme);
+      }
+      applyTheme(localStorage.getItem(KEYS.THEME) || 'light');
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ----------------------------------------------------------------------
+         EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      document.getElementById('hamburgerBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('open');
+      });
+      document.querySelectorAll('#mobileMenu a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+      });
+
+      // Athletes search & filter
+      document.getElementById('athleteSearch').addEventListener('input', e => {
+        currentSearch = e.target.value;
+        renderAthletes();
+      });
+
+      document.getElementById('sportFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        document.querySelectorAll('#sportFilters .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        currentSport = btn.dataset.sport;
+        renderAthletes();
+      });
+
+      document.getElementById('athletesGrid').addEventListener('click', e => {
+        const card = e.target.closest('[data-open-id]');
+        if (card) openAthleteModal(card.dataset.openId);
+      });
+
+      // City filter
+      document.getElementById('cityFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        document.querySelectorAll('#cityFilters .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        currentCity = btn.dataset.city;
+        renderVenues();
+      });
+
+      // Preselect Registration from Venues or Tournaments
+      document.body.addEventListener('click', e => {
+        const preBtn = e.target.closest('[data-preselect-reg]');
+        if (preBtn) {
+          jumpToRegistration(preBtn.dataset.preselectReg);
+          return;
+        }
+        const bmBtn = e.target.closest('[data-bookmark]');
+        if (bmBtn) {
+          const id = bmBtn.dataset.bookmark;
+          if (bookmarks.includes(id)) {
+            bookmarks = bookmarks.filter(b => b !== id);
+            showToast('Турнир удален из избранного.');
+          } else {
+            bookmarks.push(id);
+            showToast('Турнир добавлен в избранное!');
+          }
+          saveJSON(KEYS.BOOKMARKS, bookmarks);
+          renderTournaments();
+        }
+      });
+
+      // Modals open/close
+      document.getElementById('closeDetailModal').addEventListener('click', () => {
+        document.getElementById('detailModal').classList.remove('open');
+      });
+      document.getElementById('openProposeModal').addEventListener('click', () => {
+        document.getElementById('proposeModal').classList.add('open');
+      });
+      document.getElementById('closeProposeModal').addEventListener('click', () => {
+        document.getElementById('proposeModal').classList.remove('open');
+      });
+      document.querySelectorAll('.modal-overlay').forEach(ov => {
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('open'); });
+      });
+
+      // Submit: Registration Form
+      document.getElementById('registrationForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const age = document.getElementById('regAge').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const target = document.getElementById('regTarget').value;
+        const comment = document.getElementById('regComment').value.trim();
+
+        if (!name || !age || !phone) {
+          showToast('Заполните обязательные поля: ФИО, возраст и телефон/Telegram.');
+          return;
+        }
+
+        const btn = document.getElementById('regSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+
+        const payload = {
+          'ФИО': name,
+          'Возраст': age,
+          'Телефон/Telegram': phone,
+          'Email': email || 'Не указан',
+          'Направление': target,
+          'Комментарий': comment || 'Нет'
+        };
+
+        const res = await sendDataToOwner('Регистрация', payload);
+
+        registrations.unshift({ name, age, phone, target, date: new Date().toLocaleDateString('ru-RU') });
+        saveJSON(KEYS.REGS, registrations);
+        renderLogs();
+        e.target.reset();
+
+        btn.disabled = false;
+        btn.textContent = 'Отправить заявку на регистрацию';
+
+        if (res.demoMode) {
+          showToast('Заявка сохранена локально (демо-режим). Подключите Formspree или Telegram в OWNER_CONFIG.');
+        } else if (res.delivered) {
+          showToast('Заявка успешно отправлена владельцу сайта!');
+        } else {
+          showToast('Заявка сохранена локально, но произошла ошибка сети при отправке.');
+        }
+      });
+
+      // Submit: Feedback Form
+      document.getElementById('feedbackForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('fbName').value.trim();
+        const contact = document.getElementById('fbContact').value.trim();
+        const topic = document.getElementById('fbTopic').value;
+        const message = document.getElementById('fbMessage').value.trim();
+
+        if (!name || !contact || !message) {
+          showToast('Пожалуйста, заполните все обязательные поля.');
+          return;
+        }
+
+        const btn = document.getElementById('fbSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+
+        const res = await sendDataToOwner('Обратная связь', {
+          'Имя': name,
+          'Контакт': contact,
+          'Тема': topic,
+          'Сообщение': message
+        });
+
+        feedbacks.unshift({ name, contact, topic, message, date: new Date().toLocaleDateString('ru-RU') });
+        saveJSON(KEYS.FEEDBACK, feedbacks);
+        renderLogs();
+        e.target.reset();
+
+        btn.disabled = false;
+        btn.textContent = 'Отправить сообщение';
+
+        if (res.demoMode) {
+          showToast('Сообщение сохранено локально (демо-режим). Подключите Formspree или Telegram в OWNER_CONFIG.');
+        } else if (res.delivered) {
+          showToast('Сообщение успешно доставлено владельцу сайта!');
+        } else {
+          showToast('Сохранено локально, но не удалось отправить по сети.');
+        }
+      });
+
+      // Submit: Propose Athlete Form
+      document.getElementById('proposeAthleteForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('propName').value.trim();
+        const sport = document.getElementById('propSport').value;
+        const origin = document.getElementById('propOrigin').value.trim() || 'Республика Ингушетия';
+        const titlesRaw = document.getElementById('propTitles').value.trim();
+        const bio = document.getElementById('propBio').value.trim();
+
+        if (!name || !titlesRaw || !bio) {
+          showToast('Заполните все обязательные поля.');
+          return;
+        }
+
+        const btn = document.getElementById('propSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+
+        const titles = titlesRaw.split(',').map(s => s.trim()).filter(Boolean);
+        const newAthlete = {
+          id: 'custom-' + Date.now(),
+          name,
+          sport,
+          category: '',
+          origin,
+          olympic: titles.some(t => t.toLowerCase().includes('олимпийск')),
+          titles,
+          bio
+        };
+
+        const res = await sendDataToOwner('Предложен новый спортсмен', {
+          'Имя': name,
+          'Вид спорта': sport,
+          'Город/Клуб': origin,
+          'Титулы': titlesRaw,
+          'Биография': bio
+        });
+
+        athletes.unshift(newAthlete);
+        saveJSON(KEYS.ATHLETES, athletes);
+        renderAthletes();
+        e.target.reset();
+        document.getElementById('proposeModal').classList.remove('open');
+
+        btn.disabled = false;
+        btn.textContent = 'Отправить и добавить на сайт';
+
+        if (res.demoMode) {
+          showToast(`«${name}» добавлен локально (демо-режим).`);
+        } else if (res.delivered) {
+          showToast(`«${name}» добавлен и отправлен владельцу сайта!`);
+        } else {
+          showToast(`«${name}» добавлен локально.`);
+        }
+      });
+
+      // Quiz logic
+      document.getElementById('quizContainer').addEventListener('click', e => {
+        const opt = e.target.closest('[data-quiz-opt]');
+        if (opt && !quizLocked) {
+          quizLocked = true;
+          const chosen = Number(opt.dataset.quizOpt);
+          const item = QUIZ_QUESTIONS[quizIdx];
+          const all = document.querySelectorAll('.quiz-option');
+          all.forEach(b => b.disabled = true);
+
+          const fb = document.getElementById('quizFeedback');
+          if (chosen === item.correct) {
+            opt.classList.add('correct');
+            quizScore++;
+            fb.textContent = '✅ Верно! ' + item.explain;
+            fb.style.color = '#00923F';
+          } else {
+            opt.classList.add('wrong');
+            all[item.correct].classList.add('correct');
+            fb.textContent = '❌ Неверно. ' + item.explain;
+            fb.style.color = '#C8102E';
+          }
+          document.getElementById('nextQuizBtn').style.display = 'inline-flex';
+          return;
+        }
+        if (e.target.id === 'nextQuizBtn') {
+          quizIdx++;
+          quizLocked = false;
+          renderQuiz();
+        }
+        if (e.target.id === 'restartQuizBtn') {
+          quizIdx = 0;
+          quizScore = 0;
+          quizLocked = false;
+          renderQuiz();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         INIT
+         ---------------------------------------------------------------------- */
+      renderAthletes();
+      renderVenues();
+      renderTournaments();
+      renderNews();
+      renderQuiz();
+      renderLogs();
+      initVisitorCounter();
+    })();
+  </script>
+</body>
+</html>
